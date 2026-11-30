@@ -13,7 +13,7 @@ def _strip_code_fences(text: str) ->str:
     """Models sometimes wrap JSON in ```json ... ``` even when told not to."""
     text = text.strip()
     if text.startswith("```"):
-        text=text.split("```")[0]
+        text=text.split("```")[1]
         if text.startswith("json"):
             text=text[4:]
     return text.strip()

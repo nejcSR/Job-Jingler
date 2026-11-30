@@ -12,8 +12,8 @@ client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 def _strip_code_fences(text: str) ->str:
     """Models sometimes wrap JSON in ```json ... ``` even when told not to."""
     text = text.strip()
-    if text.startswith("'''"):
-        text=text.split("'''")[0]
+    if text.startswith("```"):
+        text=text.split("```")[0]
         if text.startswith("json"):
             text=text[4:]
     return text.strip()
